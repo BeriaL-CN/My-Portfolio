@@ -189,7 +189,7 @@ npm run deploy
 
 `predeploy` builds the checked-in public-safe data from `src/data/public_resume_data.json`, and then `gh-pages` publishes only `dist` to the `gh-pages` branch. Build artifacts are not committed to `main`.
 
-To refresh portfolio data from the Digital Resume project, manually pull or copy `resume_data_jiepeng_huang.json` from that project, remove private fields such as phone, visa, street/suburb address, and postcode, then update `src/data/public_resume_data.json`. The optional `npm run sync:resume` helper can also download the public raw JSON and write the sanitized portfolio copy, but deployment no longer runs it automatically.
+To refresh portfolio data from the private Digital Resume project, manually pull or copy `resume_data_jiepeng_huang.json` from that project, remove private fields such as phone, visa, street/suburb address, and postcode, then update `src/data/public_resume_data.json`. The optional `npm run sync:resume` helper can still write the sanitized portfolio copy when the raw source is temporarily accessible or locally authenticated, but deployment no longer runs it automatically.
 
 ### License
 
@@ -363,7 +363,7 @@ npm run deploy
 
 `predeploy` 会使用项目内已提交的 `src/data/public_resume_data.json` 构建网站，再由 `gh-pages` 将 `dist` 内容发布到 `gh-pages` 分支。构建产物不会提交到 `main`。
 
-如果需要从 Digital Resume 项目更新数据，可以手动拉取或复制该项目里的 `resume_data_jiepeng_huang.json`，删除 phone、visa、街道/区级地址、邮编等私密字段后，再更新 `src/data/public_resume_data.json`。`npm run sync:resume` 仍可作为可选辅助脚本从公开 raw JSON 下载并写入脱敏副本，但部署流程不会自动执行它。
+如果需要从 private Digital Resume 项目更新数据，可以手动拉取或复制该项目里的 `resume_data_jiepeng_huang.json`，删除 phone、visa、街道/区级地址、邮编等私密字段后，再更新 `src/data/public_resume_data.json`。`npm run sync:resume` 仍可在 raw source 暂时可访问或本地已认证时作为可选辅助脚本写入脱敏副本，但部署流程不会自动执行它。
 
 ### 代码检查
 

@@ -1,6 +1,6 @@
 # My Portfolio - Project Handoff
 
-> Updated: 2026-08-22  
+> Updated: 2026-09-12  
 > Branch: `main`  
 > Baseline commit before this document: `b5efa9a` (`Add Pokeball favicon`)  
 > Worktree status before this document: clean
@@ -37,12 +37,13 @@ Latest SEO update on 2026-07-20:
 - `public/sitemap.xml` publishes the canonical GitHub Pages project route.
 - Google Search Console file verification was added on 2026-08-19 at `public/google80921134db668829.html`; keep the filename and contents unchanged while ownership verification is in use.
 - The Search Console verification file was deployed to GitHub Pages on 2026-08-19 and confirmed live at the expected project URL; `sitemap.xml` was also confirmed reachable.
+- Search Console sitemap diagnostics on 2026-09-05 confirmed that the live sitemap returns HTTP 200 with `application/xml`, contains valid XML, and is allowed and correctly referenced by `robots.txt`; a remaining "Couldn't fetch" status is likely a Search Console processing delay or an incorrect URL-prefix property selection.
 - `src/data/public_resume_data.json` is now the only bundled portfolio resume data file.
 - The previous `src/data/resume_data_jiepeng_huang.json` file was removed from the project to avoid keeping a file that reads like the full private resume source.
 - The Digital Resume repository is expected to be private again, so remote raw fetching should not be treated as a reliable deployment dependency.
 - `scripts/syncResumeData.mjs` still strips phone, visa, street/suburb, and postcode fields, but it is now an optional local/manual refresh helper rather than part of deployment.
-- Latest public resume data refresh on 2026-08-22: `src/data/public_resume_data.json` was regenerated from the local private Digital Resume JSON and sanitized before commit.
-- The latest data refresh added the United Fortune Financial ICT Support Technician internship entry and updated the China Telecom date range.
+- Latest public resume data refresh on 2026-09-12: `src/data/public_resume_data.json` was regenerated from the local private Digital Resume JSON and sanitized before commit.
+- The latest data refresh preserves public role-profile content such as `roleProfiles.it_support`, new `it_support` tags, and the IT support skill group while still removing sensitive basics/location fields.
 
 Latest career experience update on 2026-07-20:
 
@@ -259,7 +260,7 @@ The worktree was clean before this handoff document was added. This document its
 
 # My Portfolio - 项目交接文档（中文）
 
-> 更新日期：2026-07-20  
+> 更新日期：2026-09-12  
 > 分支：`main`  
 > 本文档创建前基线提交：`b5efa9a`（`Add Pokeball favicon`）  
 > 本文档创建前工作区状态：clean
@@ -296,12 +297,13 @@ npm run build
 - `public/sitemap.xml` 发布 GitHub Pages 的 canonical 项目路径。
 - 2026-08-19 已加入 Google Search Console 文件验证入口 `public/google80921134db668829.html`；所有权验证仍在使用期间不要修改文件名或内容。
 - 该验证文件已于 2026-08-19 发布到 GitHub Pages，并确认可从预期项目 URL 访问；`sitemap.xml` 也已确认在线。
+- 2026-09-05 再次诊断确认线上 sitemap 返回 HTTP 200 和 `application/xml`，XML 内容有效，并已被 `robots.txt` 正确放行及引用；如果 GSC 仍显示“无法读取”，更可能是 Search Console 尚未处理完成或选择了不匹配的 URL 前缀资源。
 - `src/data/public_resume_data.json` 是当前唯一会被作品集打包的履历数据文件。
 - 旧的 `src/data/resume_data_jiepeng_huang.json` 已从项目中删除，避免在 portfolio 仓库中保留看起来像完整私有履历源的数据文件。
 - Digital Resume 仓库会改回 private，因此不要把远程 raw JSON 当作部署依赖。
 - `scripts/syncResumeData.mjs` 仍会删除 phone、visa、街道/区级地址和邮编字段，但它现在只是可选的本地/手动辅助工具，不属于部署流程。
-- 最近一次脱敏数据刷新：2026-08-22，`src/data/public_resume_data.json` 已从本地 private Digital Resume JSON 重新生成，并在提交前完成脱敏。
-- 本次数据刷新新增 United Fortune Financial 的 ICT Support Technician 实习经历，并更新了 China Telecom 的日期范围。
+- 最近一次脱敏数据刷新：2026-09-12，`src/data/public_resume_data.json` 已从本地 private Digital Resume JSON 重新生成，并在提交前完成脱敏。
+- 最新数据刷新保留了 `roleProfiles.it_support`、新的 `it_support` 标签和 IT support 技能分组等公开职业内容，同时继续删除敏感的 basics/location 字段。
 
 最近职业经历更新：
 

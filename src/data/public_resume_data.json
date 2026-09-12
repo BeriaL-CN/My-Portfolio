@@ -5,6 +5,44 @@
     "email": "silver.h.jack@gmail.com",
     "url": "https://www.linkedin.com/in/berial-huang/",
     "summary": "Forward-thinking Master of IT graduate with a strong technical foundation in Full-Stack development and Cloud infrastructure. Proven ability to architect scalable web applications and bridge the gap between complex technical backends and high-performance frontends. Seeking to leverage a GPA of 6.18/7.0 and expertise in React, Node.js, and Python to deliver reliable software solutions in a dynamic Developer role.",
+    "roleProfiles": {
+      "it_support": {
+        "label": "IT Support | Desktop & Technical Support",
+        "title": "IT Support / Desktop Support Technician",
+        "keywords": "Technical Support | Hardware & Network Troubleshooting | Business Systems",
+        "summary": "Master of Information Technology graduate with prior telecommunications network operations experience and current Australian ICT support exposure. Brings a practical foundation in hardware diagnostics, PC building, field signal testing, WordPress and business-system configuration, technical documentation, and customer-facing communication. Seeking an entry-level Desktop Support or IT Support role where reliable troubleshooting and clear incident follow-up matter.",
+        "workOrder": [
+          "United Fortune Financial",
+          "China Telecom",
+          "HD Education",
+          "28 Tattoo Studio"
+        ],
+        "workEndDates": {
+          "United Fortune Financial": "Present"
+        },
+        "workPositions": {
+          "China Telecom": "Network Operations / Maintenance"
+        },
+        "workHighlights": {
+          "United Fortune Financial": [
+            "WordPress / Form Support: Supported the migration of business forms from Caldera Forms to Forminator, manually correcting Submit labels and contributing to structured QA of field logic and user-facing form behaviour.",
+            "Business Systems QA: Supported testing of the WordPress signature workflow, including Forminator submission, administrator email delivery and signature attachments; documented remaining QA items for Entries and the optional Documents module.",
+            "CRM Planning: Reviewed CRM and lead-intake structure for a planned WordPress-to-SalesTrekker workflow, documenting Pending Review and field-mapping requirements while implementation remained pending."
+          ],
+          "China Telecom": [
+            "Network Operations: Supported reliability for 10,000+ users through signal testing and field issue resolution.",
+            "Technical Coordination: Liaised on base station leases and infrastructure maintenance needs."
+          ],
+          "HD Education": [
+            "Technical Communication: Provided troubleshooting guidance to 20+ international students, translating software and database issues into practical next steps."
+          ],
+          "28 Tattoo Studio": [
+            "Deployment & Configuration: Supported a live website migration from Bluehost to Cloudflare Workers, including DNS and custom-domain configuration, static deployment and rollback planning.",
+            "Validation: Used an AI-assisted workflow to review deployment output and validate production health after launch."
+          ]
+        }
+      }
+    },
     "location": {
       "city": "Brisbane",
       "region": "QLD",
@@ -55,6 +93,7 @@
       "tags": [
         "developer",
         "internship",
+        "it_support",
         "it-support",
         "technical",
         "wordpress",
@@ -96,6 +135,7 @@
       "tags": [
         "developer",
         "freelance",
+        "it_support",
         "frontend",
         "cloud",
         "seo",
@@ -134,6 +174,7 @@
       "tags": [
         "developer",
         "academic",
+        "it_support",
         "it-support",
         "technical"
       ],
@@ -181,6 +222,7 @@
       "endDate": "2022-04",
       "tags": [
         "developer",
+        "it_support",
         "network",
         "management",
         "stakeholder"
@@ -409,6 +451,18 @@
       "Cloudflare Workers",
       "Technical SEO",
       "Technical Documentation"
+    ],
+    "it_support": [
+      "IT & Technical Support",
+      "Hardware Diagnostics & PC Building",
+      "Networking Fundamentals",
+      "Field Signal Testing",
+      "Troubleshooting & Configuration",
+      "WordPress & Business Systems",
+      "DNS & Cloudflare Configuration",
+      "Technical Documentation",
+      "Customer & Stakeholder Communication",
+      "Trilingual Communication"
     ]
   },
   "awards": [
