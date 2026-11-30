@@ -1,5 +1,14 @@
 # My Portfolio - Project Handoff
 
+## CURRENT SNAPSHOT — 2026-11-30
+
+- Status: ACTIVE / FRESHNESS REVIEW REQUIRED.
+- Latest repository commit independently confirmed in this review: d6d51296 (2026-09-12), matching the latest documented portfolio data refresh.
+- No newer implementation commit was found in the current GitHub history review; inspect the actual checkout status before editing or deploying.
+- Canonical source remains this repository. Run the verification commands in AGENTS.md before reporting completion.
+- This snapshot is a freshness marker, not a claim that the public site has been re-tested today.
+
+
 > Updated: 2026-09-12  
 > Branch: `main`  
 > Baseline commit before this document: `b5efa9a` (`Add Pokeball favicon`)  
