@@ -2,6 +2,10 @@
 // The portfolio imports only the checked-in public-safe data file, not the full resume source.
 import localResumeData from './public_resume_data.json';
 import { assetPath } from '../utils/assetPath';
+import { portfolioCapabilities, portfolioEducation, portfolioProfile } from './portfolio/profile';
+import { portfolioExperience } from './portfolio/experience';
+import { caseStudies } from './portfolio/caseStudies';
+import { projectArchive } from './portfolio/projectArchive';
 
 // Keep the original 3D scene layout: only three project markers are displayed.
 const markerPositions = [
@@ -15,14 +19,6 @@ const markerModels = [
   'Normal_4',
   'Great_9',
   'Ultra_14',
-];
-
-const technicalExperienceCompanies = [
-  'FABC Accounting',
-  '28 Tattoo Studio',
-  'Deeproot Australia',
-  'HD Education',
-  'China Telecom',
 ];
 
 const profileUrl = (resumeData, network) => (
@@ -146,12 +142,11 @@ export const createPortfolioViewData = (resumeData) => {
   // Reject stale synced JSON so it cannot hide projects or remove GitHub buttons.
   validateFeaturedProjects(featuredProjects);
 
-  // Shared profile text used by the 2D hero, header, and about section.
+  // Portfolio identity is controlled here instead of inheriting the generic resume headline.
   const portfolioMeta = {
-    name: resumeData.basics.name,
-    title: `${resumeData.basics.name}'s Portfolio`,
-    label: resumeData.basics.label,
-    summary: resumeData.basics.summary,
+    ...portfolioProfile,
+    name: resumeData.basics.name || portfolioProfile.name,
+    title: resumeData.basics.name || portfolioProfile.name,
   };
 
   // Contact links come from the resume JSON; footer copy stays with the site's existing tone.
@@ -165,7 +160,8 @@ export const createPortfolioViewData = (resumeData) => {
   // Adapt JSON Resume-style project fields to the shape expected by existing 2D and 3D components.
   const portfolioData = featuredProjects.map((project, index) => ({
     ...project,
-    id: `project-${index + 1}-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    id: projectArchive.find((config) => config.sourceName === project.name)?.id
+      || `project-${index + 1}-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     title: project.name,
     subtitle: project.description,
     // Highlights render as bullet lists; description remains for components expecting a string.
@@ -181,24 +177,43 @@ export const createPortfolioViewData = (resumeData) => {
     model: markerModels[index % markerModels.length],
   }));
 
-  // Keep the portfolio career story focused on technical roles instead of showing the full resume.
-  const experienceData = resumeData.work
-    .filter((experience) => technicalExperienceCompanies.includes(experience.company))
-    .map((experience, index) => ({
-      ...experience,
-      id: `experience-${index + 1}-${experience.company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-      dateRange: formatDateRange(experience.startDate, experience.endDate),
-      highlights: experience.highlights?.length ? experience.highlights : [],
-      tags: tidyTags(experience.tags),
-      isCurrent: experience.endDate === 'Present',
-    }));
+  const earlierProjects = projectArchive
+    .map((config) => portfolioData.find((project) => project.id === config.id))
+    .filter(Boolean)
+    .sort((left, right) => (
+      projectArchive.find((config) => config.id === left.id).priority -
+      projectArchive.find((config) => config.id === right.id).priority
+    ));
+
+  // Resume work entries provide facts; this stable config controls what the portfolio presents and in which order.
+  const experienceData = portfolioExperience
+    .map((config) => {
+      const source = resumeData.work.find((experience) => experience.company === config.sourceCompany);
+      if (!source) return null;
+
+      return {
+        ...source,
+        ...config,
+        company: source.company,
+        position: config.portfolioRole || source.position,
+        dateRange: formatDateRange(source.startDate, source.endDate),
+        tags: tidyTags(source.tags),
+        isCurrent: config.isCurrent ?? source.endDate === 'Present',
+      };
+    })
+    .filter(Boolean)
+    .sort((left, right) => left.priority - right.priority);
 
   return {
     resumeData,
     portfolioMeta,
     contactData,
     portfolioData,
+    earlierProjects,
+    caseStudies,
     experienceData,
+    capabilities: portfolioCapabilities,
+    education: portfolioEducation,
   };
 };
 

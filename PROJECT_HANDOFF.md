@@ -1,6 +1,35 @@
 # My Portfolio - Project Handoff
 
-> Updated: 2026-09-12  
+## CURRENT STATE — 2026-09-12
+
+### Current objective
+
+维护 recruiter-facing proof-of-work / career evidence portfolio：用公开、安全脱敏的项目、技术经历和交互作品支持 `IT Career / Job Search`，而不是把它当作 Digital Resume 或全部开发历史的替代品。
+
+### Current state
+
+- 生产站仍为 GitHub Pages：`https://berial-cn.github.io/My-Portfolio/`；公开 resume 数据只使用 `src/data/public_resume_data.json`。
+- 2026-09-12 已从 private Digital Resume 手动生成并脱敏 public resume data；该内容在当前工作树中仍有相关应用代码变更和未跟踪 `src/data/portfolio/` 目录，尚未提交或发布。
+- 已部署的 Search Console verification file、sitemap 和 robots 仍存在；sitemap 技术可访问性已验证，但 property / processing 状态仍需确认，不能写成已完成索引。
+- 既有 2D/3D portfolio、career timeline、Career terminal、media previews 和 GitHub Pages 路径逻辑属于已实现范围；桌面/移动视觉 QA、3D 边界和外部媒体仍是待验证项。
+
+### Constraints and ownership
+
+- My Portfolio 是独立 public asset；Digital Resume 是 private source，二者只通过人工复制和脱敏建立关系。
+- 当前未提交的 `src/App.jsx`、`src/components/2d/HomeSection.jsx`、`src/components/2d/Portfolio2D.jsx`、`src/data/portfolioData.js` 和 `src/data/portfolio/` 必须视为用户工作，不覆盖、不清理、不自动提交。
+- 未经验收不得部署；不要把代码实现、build 成功或 sitemap 200 当作 recruiter conversion、Search Console indexing 或实际求职结果。
+
+### Next meaningful action
+
+先审阅当前未提交 portfolio data / component changes，再运行 `npm run lint` 与 `npm run build`；如结果可接受，再单独决定是否部署并做浏览器级 2D/3D QA。
+
+### Deferred repository review — 2026-10-15
+
+- The repository contains protected local work. Before the next new development task, review the existing dirty working tree and establish the commit boundary.
+- Do not start unrelated implementation on top of unknown local changes until ownership and current state are reconciled.
+- GitHub synchronization remains intentionally deferred until that review; the detailed inventory is retained in the global synchronization audit.
+
+> Updated: 2026-09-13
 > Branch: `main`  
 > Baseline commit before this document: `b5efa9a` (`Add Pokeball favicon`)  
 > Worktree status before this document: clean
@@ -15,6 +44,27 @@ This is a React 19 + Vite portfolio with two presentation modes:
 The production site is published to GitHub Pages at:
 
 - <https://berial-cn.github.io/My-Portfolio/>
+
+## Current vNext state (2026-09-12)
+
+`PORTFOLIO_VNEXT_PLAN.md` is the authoritative plan for the current vNext upgrade. Phase 0, Phase 1 and Phase 2 are complete; Phase 3–5 remain deferred.
+
+- Production implementation remains the existing React/Vite 2D + React Three Fiber 3D experience.
+- Public identity is now portfolio-controlled as **IT Support & Technical Specialist**, supported by Web Systems, Cloud, Networking and Development.
+- Portfolio-owned profile, capability and education models live in `src/data/portfolio/profile.js`.
+- Portfolio-owned experience visibility, stable IDs, order, roles and concise narratives live in `src/data/portfolio/experience.js`.
+- The primary experience story is United Fortune Financial, China Telecom, 28 Tattoo Studio, FABC Accounting and HD Education. Deeproot remains in sanitized resume source data but is not shown in the primary timeline.
+- Existing university project cards, 3D markers, media previews, SEO files, GitHub Pages handling and privacy sanitisation remain intact. Full visual redesign and 3D evolution remain future phases.
+
+## Phase 2 current state (2026-09-13)
+
+- Phase 2 Case Study architecture is implemented in `src/data/portfolio/caseStudies.js`.
+- Four featured Case Studies are ordered explicitly: 28 Tattoo Studio, United Fortune Financial, FABC Accounting and My Portfolio.
+- Case Study records use stable IDs and structured context/problem/role/actions/tools/results/evidence/capabilities fields. Metrics are structured rather than embedded only in prose.
+- `src/data/portfolio/projectArchive.js` defines stable IDs for the secondary Earlier Technical Projects list. Existing project media and GitHub links continue through the existing `ProjectCard` adapter.
+- 2D navigation now includes Case Studies and Earlier Projects. Case Study details open in a keyboard-closable accessible dialog; no routing or new dependency was added.
+- 3D compatibility uses Option A: existing 3D project markers remain connected to earlier technical projects. No 3D scene redesign or new markers were introduced.
+- The 28 Tattoo public site URL was intentionally not added because it was not verified from repository evidence; the case study retains the supported metrics without an unverified external link.
 
 Primary verification commands:
 
@@ -101,10 +151,10 @@ npm run deploy
 - Exit is allowed only after the player has been inside the bounds once, preventing an immediate exit while the model loads.
 - Both automatic boundary exit and the bottom-left view toggle use `handleExitTo2D`, which clears the selected project and joystick input.
 
-### Career experience UX
+### Career experience UX (historical implementation, superseded presentation list)
 
 - 2D experience uses a vertical, game-log style timeline that matches the existing beige/brown Pokemon Center card language.
-- Only technical roles are shown: FABC Accounting, 28 Tattoo Studio, Deeproot Australia, HD Education, and China Telecom.
+- The previous list was FABC Accounting, 28 Tattoo Studio, Deeproot Australia, HD Education, and China Telecom. It was replaced in Phase 1 by the explicit portfolio configuration described above.
 - 3D experience is not a separate board. It is manually positioned on the existing in-scene `PC_02` as a glowing terminal with a larger pulsing ring and stronger screen flicker.
 - The Career terminal opens with Space on desktop or click/tap on mobile.
 - The fixed far-away `Career` label was removed; only the proximity prompt is shown.
@@ -158,10 +208,15 @@ npm run deploy
 |---|---|---|
 | App state and view switching | `src/App.jsx` | Owns 2D/3D mode, selected project, joystick state, and shared exit path. |
 | Resume adapter and preview metadata | `src/data/portfolioData.js` | Featured project names, technical experience filtering, validation, 3D marker mapping, media metadata. |
+| Portfolio profile and capability models | `src/data/portfolio/profile.js` | Recruiter-facing positioning, capabilities and education. |
+| Portfolio experience configuration | `src/data/portfolio/experience.js` | Stable experience IDs, explicit order, visibility and portfolio narratives. |
+| Case Study data | `src/data/portfolio/caseStudies.js` | Four featured evidence records with structured results and capability links. |
+| Earlier project archive | `src/data/portfolio/projectArchive.js` | Stable IDs and explicit order for retained university/earlier projects. |
 | Bundled resume fallback | `src/data/public_resume_data.json` | Public-safe portfolio data imported by `portfolioData.js`. |
 | Resume sync | `scripts/syncResumeData.mjs` | Optional helper that downloads, validates, sanitizes, and writes the public local JSON. |
 | 2D preview interaction | `src/components/2d/ProjectCard.jsx` | Floating desktop panel and inline mobile media. |
 | 2D career experience | `src/components/2d/ExperienceSection.jsx` | Technical work timeline sourced from shared `experienceData`; marker/rail alignment is controlled in CSS variables. |
+| 2D Case Studies | `src/components/2d/CaseStudyCard.jsx`, `src/components/2d/CaseStudyDetails.jsx` | Summary cards and accessible detail dialog for portfolio-owned evidence. |
 | 2D preview styling | `src/components/2d/Portfolio2D.css` | Desktop/mobile preview behavior and responsive layout. |
 | 3D details preview | `src/components/3d/ProjectDetailsPanel.jsx` | Shared image/video presentation in 3D. |
 | 3D career terminal | `src/components/3d/CareerComputer.jsx`, `src/components/3d/ExperienceDetailsPanel.jsx` | Manually anchored PC_02 glowing interaction and fixed-close career details overlay. |
@@ -363,7 +418,7 @@ npm run deploy
 ### 职业经历交互
 
 - 2D 职业经历使用竖向任务日志式时间线，并沿用现有米色/棕色 Pokemon Center 卡片语言。
-- 当前只展示技术主线经历：FABC Accounting、28 Tattoo Studio、Deeproot Australia、HD Education 和 China Telecom。
+- 历史版本曾展示 FABC Accounting、28 Tattoo Studio、Deeproot Australia、HD Education 和 China Telecom；Phase 1 已改为由独立作品集配置控制，当前主线为 United Fortune Financial、China Telecom、28 Tattoo Studio、FABC Accounting 和 HD Education。
 - 3D 职业经历不使用独立公告板，而是手动定位到场景已有 `PC_02` 电脑上，显示发光屏幕、放大的脉冲环和靠近提示。
 - 桌面端靠近 Career 终端后按 Space 打开；移动端可点击/轻触终端打开。
 - 远距离固定 `Career` 标签已移除，只保留靠近后的交互提示。

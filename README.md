@@ -9,6 +9,10 @@
 A creative personal portfolio website built with **React** and **Vite**, featuring an immersive **3D environment** themed around a Pokemon Center, with interactive player navigation and project markers.
 Portfolio content is adapted from a public-safe JSON Resume data file, so the 2D and 3D views share the same project copy, technical experience, contact links, tags, and media previews without bundling the private resume source.
 
+The current portfolio positioning is **IT Support & Technical Specialist**, supported by Web Systems, Cloud, Networking and Development capabilities. The site is intended as a recruiter-facing technical evidence platform for IT Support, Technical Support and ICT Support opportunities.
+
+The 2D view presents selected Case Studies first, followed by an Earlier Technical Projects archive. Case Studies are portfolio-owned records with structured problem/action/result/evidence content; resume source data remains separate.
+
 ### Live Demo
 
 The site is deployed on GitHub Pages: https://berial-cn.github.io/My-Portfolio/
@@ -95,7 +99,8 @@ my-portfolio/
 │   │       ├── ExperienceDetailsPanel.jsx # 3D technical experience modal
 │   │       └── useKeyboardControls.jsx # Keyboard input hook
 │   ├── data/
-│   │   ├── portfolioData.js      # Resume adapter, featured projects, technical experience, and media previews
+│   │   ├── portfolioData.js      # Resume adapter, archive projects, technical experience, and media previews
+│   │   └── portfolio/            # Portfolio-owned profile, experience, Case Study and archive data
 │   │   └── public_resume_data.json # Public-safe portfolio resume data
 │   └── assets/                   # Static resources
 ├── public/
@@ -208,6 +213,10 @@ MIT License
 
 一个创意的个人作品展示网站，基于 **React** 和 **Vite** 构建，包含一个以宝可梦中心为主题的沉浸式 **3D 环境**，玩家可以在其中自由探索并与作品标记互动。
 作品集内容由脱敏后的 JSON Resume 风格数据文件统一适配，2D 和 3D 视图共用同一份项目文案、技术职业经历、联系方式、标签和媒体预览，同时不会把完整履历源文件打包进站点。
+
+当前作品集定位为 **IT Support & Technical Specialist**，并以 Web Systems、Cloud、Networking 和 Development 作为辅助能力，面向 IT Support、Technical Support 与 ICT Support 招聘场景。
+
+2D 页面现在优先展示 Selected Case Studies，之后展示 Earlier Technical Projects；案例数据与简历事实源保持分离。
 
 ### 演示地址
 

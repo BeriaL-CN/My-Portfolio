@@ -5,12 +5,15 @@ import PortfolioHeader from './PortfolioHeader';
 import HomeSection from './HomeSection';
 import ContactSection from './ContactSection';
 import ExperienceSection from './ExperienceSection';
+import CaseStudyCard from './CaseStudyCard';
+import CaseStudyDetails from './CaseStudyDetails';
 import './Portfolio2D.css';
 
-const sectionIds = ['home', 'about', 'experience', 'projects', 'contact'];
+const sectionIds = ['home', 'about', 'experience', 'case-studies', 'projects', 'contact'];
 
-const Portfolio2D = ({ portfolioData, portfolioMeta, contactData, experienceData }) => {
+const Portfolio2D = ({ earlierProjects, caseStudies, portfolioMeta, contactData, experienceData, capabilities, education }) => {
   const [activeSection, setActiveSection] = useState('home');
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
 
   useEffect(() => {
     const sectionEntries = sectionIds
@@ -78,28 +81,61 @@ const Portfolio2D = ({ portfolioData, portfolioMeta, contactData, experienceData
         <section className="about-section" id="about">
           <div className="about-content">
             <h2>About Me</h2>
-            <p>
-              {portfolioMeta.summary}
-            </p>
+            <p>{portfolioMeta.summary}</p>
+            <p className="about-opportunity">{portfolioMeta.location} · {portfolioMeta.opportunityStatus}</p>
+            <div className="about-grid">
+              <div>
+                <h3>Capabilities</h3>
+                {capabilities.map((group) => (
+                  <div className="capability-group" key={group.name}>
+                    <h4>{group.name}</h4>
+                    <p>{group.items.join(' · ')}</p>
+                  </div>
+                ))}
+              </div>
+              <div>
+                <h3>Education</h3>
+                {education.map((item) => (
+                  <div className="education-item" key={item.institution}>
+                    <h4>{item.qualification}</h4>
+                    <p>{item.institution} · {item.period}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         <ExperienceSection experienceData={experienceData} />
+
+        <section className="case-studies-section" id="case-studies">
+          <div className="section-header">
+            <h2>Selected Case Studies</h2>
+            <p>Real technical problems, actions taken and evidence of results</p>
+          </div>
+          <div className="case-studies-grid">
+            {caseStudies.filter((caseStudy) => caseStudy.featured).sort((left, right) => left.priority - right.priority).map((caseStudy) => (
+              <CaseStudyCard key={caseStudy.id} caseStudy={caseStudy} onOpen={setSelectedCaseStudy} />
+            ))}
+          </div>
+        </section>
         
         <section className="projects-section" id="projects">
           <div className="section-header">
-            <h2>Projects</h2>
-            <p>A showcase of my work and accomplishments</p>
+            <h2>Earlier Technical Projects</h2>
+            <p>University and earlier technical work retained as supporting evidence</p>
           </div>
           <div className="projects-grid">
-            {portfolioData.map((project) => (
+            {earlierProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
          </section>
 
          <ContactSection contactData={contactData} />
-       </main>
+         </main>
+
+         <CaseStudyDetails caseStudy={selectedCaseStudy} onClose={() => setSelectedCaseStudy(null)} />
 
      </div>
   );

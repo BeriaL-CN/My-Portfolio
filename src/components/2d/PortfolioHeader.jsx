@@ -43,11 +43,17 @@ const PortfolioHeader = ({ portfolioMeta, activeSection, onNavigate }) => {
           >
             Experience
           </button>
-           <button 
+          <button
+            className={`nav-btn ${activeSection === 'case-studies' ? 'active' : ''}`}
+            onClick={() => handleNavigation('case-studies')}
+          >
+             Case Studies
+           </button>
+           <button
              className={`nav-btn ${activeSection === 'projects' ? 'active' : ''}`}
              onClick={() => handleNavigation('projects')}
            >
-             Projects
+             Earlier Projects
            </button>
            <button 
              className={`nav-btn ${activeSection === 'contact' ? 'active' : ''}`}

@@ -143,9 +143,13 @@ function App() {
         // 2D Portfolio 视图
         <Portfolio2D
           portfolioData={portfolioViewData.portfolioData}
+          earlierProjects={portfolioViewData.earlierProjects}
+          caseStudies={portfolioViewData.caseStudies}
           portfolioMeta={portfolioViewData.portfolioMeta}
           contactData={portfolioViewData.contactData}
           experienceData={portfolioViewData.experienceData}
+          capabilities={portfolioViewData.capabilities}
+          education={portfolioViewData.education}
         />
       )} 
       

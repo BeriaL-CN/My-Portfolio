@@ -2,9 +2,9 @@ import React from 'react';
 
 const HomeSection = ({ portfolioMeta }) => {
   const scrollToProjects = () => {
-    const projectsSection = document.querySelector('.projects-section');
-    if (projectsSection) {
-      projectsSection.scrollIntoView({ behavior: 'smooth' });
+    const caseStudiesSection = document.querySelector('.case-studies-section');
+    if (caseStudiesSection) {
+      caseStudiesSection.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -16,8 +16,10 @@ const HomeSection = ({ portfolioMeta }) => {
       </div>
       
       <div className="hero-content">
-        <h1 className="hero-title">{portfolioMeta.title}</h1>
-        <p className="hero-subtitle">{portfolioMeta.label}</p>
+        <h1 className="hero-title">{portfolioMeta.name}</h1>
+        <p className="hero-role">{portfolioMeta.primaryRole}</p>
+        <p className="hero-subtitle">{portfolioMeta.headline}</p>
+        <p className="hero-supporting">{portfolioMeta.secondaryPositioning} · {portfolioMeta.location}</p>
         
         <div className="scroll-indicator" onClick={scrollToProjects}>
           <span className="scroll-text">Scroll Down</span>
