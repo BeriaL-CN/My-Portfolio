@@ -1,6 +1,6 @@
 # Portfolio vNext Plan
 
-> Status: Phase 0, Phase 1 and Phase 2 implemented on 2026-09-13.
+> Status: Phase 0–3 implemented on 2026-11-30; Phase 0–2 baseline: `a21844c`.
 
 ## Current state
 
@@ -43,9 +43,9 @@ Added `src/data/portfolio/caseStudies.js` with four stable-ID case studies cover
 
 The existing 3D markers continue to use the earlier technical projects (Option A) for compatibility. The 3D scene and marker contract were not redesigned.
 
-### Phase 3 — 2D UX refresh (deferred)
+### Phase 3 — 2D UX refresh (complete — 2026-11-30)
 
-Rework information hierarchy, recruiter scanning, capabilities and education presentation only after the career-aligned content is accepted. Preserve the Pokémon visual identity unless a later decision changes it.
+Completed W1–W5: recruiter-facing experience tags and data-source reuse, Hero/navigation and mobile header fixes, monospace readability improvements, accessible Case Study dialogs, Earlier Projects preview improvements, static SEO synchronization and handoff documentation. The Pokémon visual identity and full-site monospace typography were preserved.
 
 ### Phase 4 — 3D evolution and performance (deferred)
 
@@ -68,4 +68,4 @@ The public resume JSON owns sanitized resume facts: education, work history, gen
 
 ## Next recommended task
 
-Perform browser QA of the Case Studies detail overlay, metric rows, sticky navigation and mobile layout. The next product phase is the Phase 3 visual refresh; do not start Phase 4 3D evolution as part of that work.
+Review the uncommitted W1–W5 changes and decide whether to create the second-step commit. Before deployment, add only verified sanitized Case Study media, complete public-release privacy review and obtain deployment approval. Later work can address 3D lazy loading and remaining 3D defects.

@@ -22,7 +22,7 @@ const CaseStudyCard = ({ caseStudy, onOpen }) => {
           </div>
         ))}
       </div>
-      <button type="button" className="case-study-button" onClick={() => onOpen(caseStudy)}>
+      <button type="button" className="case-study-button" onClick={(event) => onOpen(caseStudy, event.currentTarget)}>
         View case study
       </button>
     </article>

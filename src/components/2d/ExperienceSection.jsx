@@ -12,7 +12,7 @@ const ExperienceSection = ({ experienceData }) => {
 
       <div className="experience-timeline">
         {experienceData.map((experience) => (
-          <article key={experience.id} className="experience-card">
+          <article key={experience.id} id={experience.id} className="experience-card">
             <div className="experience-card-marker" aria-hidden="true" />
             <div className="experience-card-body">
               <div className="experience-card-meta">

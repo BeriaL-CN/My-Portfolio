@@ -33,21 +33,14 @@ const tidyTags = (tags = []) => (
     .slice(0, 5)
 );
 
-// Preserve the original three-card portfolio layout while sourcing copy from resumeData.projects.
-const featuredProjectNames = [
-  'VR Architectural Interaction Prototype',
-  'Food Map: Containerized Full-Stack Platform',
-  'UQ Hackathon - The Centenarian',
-];
-
 const validateFeaturedProjects = (featuredProjects) => {
-  if (featuredProjects.length !== featuredProjectNames.length) {
+  if (featuredProjects.length !== projectArchive.length) {
     throw new Error('Remote resume data does not contain all featured portfolio projects.');
   }
 
-  const missingGitHub = featuredProjects.find((project) => !project.github && !project.repository);
+  const missingGitHub = featuredProjects.find(({ project }) => !project.github && !project.repository);
   if (missingGitHub) {
-    throw new Error(`Remote resume data is missing a GitHub link for ${missingGitHub.name}.`);
+    throw new Error(`Remote resume data is missing a GitHub link for ${missingGitHub.project.name}.`);
   }
 };
 
@@ -119,15 +112,15 @@ const projectPreviews = {
     ],
     videos: [
       {
-        src: 'https://github.com/VaughanSampson/the-centenarian/assets/128713660/d676e02b-a5a8-45b5-a503-ee0e4cf1b449',
+        src: 'https://github.com/ArkansasLover/the-centenarian/assets/128713660/d676e02b-a5a8-45b5-a503-ee0e4cf1b449',
         caption: 'Gameplay demo',
       },
       {
-        src: 'https://github.com/VaughanSampson/the-centenarian/assets/128713660/bfa51174-3985-4f6b-88c0-2e1004cb705f',
+        src: 'https://github.com/ArkansasLover/the-centenarian/assets/128713660/bfa51174-3985-4f6b-88c0-2e1004cb705f',
         caption: 'Cockpit control demo',
       },
       {
-        src: 'https://github.com/VaughanSampson/the-centenarian/assets/128713660/131ce5a7-46f5-4b49-b115-0191fc32a93a',
+        src: 'https://github.com/ArkansasLover/the-centenarian/assets/128713660/131ce5a7-46f5-4b49-b115-0191fc32a93a',
         caption: 'Additional demo',
       },
     ],
@@ -135,12 +128,16 @@ const projectPreviews = {
 };
 
 export const createPortfolioViewData = (resumeData) => {
-  const featuredProjects = featuredProjectNames
-    .map((name) => resumeData.projects.find((project) => project.name === name))
-    .filter(Boolean);
+  // projectArchive is the single source of truth for retained project names, IDs and order.
+  const featuredProjectSources = projectArchive
+    .map((config) => ({
+      config,
+      project: resumeData.projects.find((project) => project.name === config.sourceName),
+    }))
+    .filter(({ project }) => project);
 
   // Reject stale synced JSON so it cannot hide projects or remove GitHub buttons.
-  validateFeaturedProjects(featuredProjects);
+  validateFeaturedProjects(featuredProjectSources);
 
   // Portfolio identity is controlled here instead of inheriting the generic resume headline.
   const portfolioMeta = {
@@ -158,10 +155,9 @@ export const createPortfolioViewData = (resumeData) => {
   };
 
   // Adapt JSON Resume-style project fields to the shape expected by existing 2D and 3D components.
-  const portfolioData = featuredProjects.map((project, index) => ({
+  const portfolioData = featuredProjectSources.map(({ config, project }, index) => ({
     ...project,
-    id: projectArchive.find((config) => config.sourceName === project.name)?.id
-      || `project-${index + 1}-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    id: config.id || `project-${index + 1}-${project.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
     title: project.name,
     subtitle: project.description,
     // Highlights render as bullet lists; description remains for components expecting a string.
@@ -197,7 +193,7 @@ export const createPortfolioViewData = (resumeData) => {
         company: source.company,
         position: config.portfolioRole || source.position,
         dateRange: formatDateRange(source.startDate, source.endDate),
-        tags: tidyTags(source.tags),
+        tags: config.tags?.length ? config.tags : tidyTags(source.tags),
         isCurrent: config.isCurrent ?? source.endDate === 'Present',
       };
     })

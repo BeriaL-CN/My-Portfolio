@@ -2,6 +2,8 @@
 
 [English](#-project-overview-en) | [中文](#-项目概述)
 
+> Updated: 2026-11-30 · Local Phase 0–2 baseline: `a21844c` · W1–W5 2D fixes are complete but remain uncommitted for review.
+
 ---
 
 ## 🎨 Project Overview (EN)
@@ -34,6 +36,8 @@ The site is deployed on GitHub Pages: https://berial-cn.github.io/My-Portfolio/
 - Mobile-friendly inline previews with tap-to-open full-size images
 - Smooth navigation between sections
 - Modern gradient design and animations
+
+The 2026-11-30 2D W1–W5 pass also adds Case Studies/Contact Hero CTAs, accessible Case Study dialogs with focus and scroll handling, recruiter-facing experience tags, mobile header/About layout fixes, viewport-aware Earlier Projects previews and synchronized static SEO summaries. The site-wide `'Courier New', monospace` typography and complete `public_resume_data.json` are intentionally retained.
 
 ✅ **Project Media Complete** - Featured projects now include:
 - VR Construction: YouTube demo thumbnail and video link
@@ -88,6 +92,7 @@ my-portfolio/
 │   │   │   ├── HomeSection.jsx       # Full-screen homepage
 │   │   │   ├── ContactSection.jsx  # Contact section component
 │   │   │   ├── Portfolio2D.jsx       # Main 2D portfolio layout
+│   │   │   ├── CaseStudyDetails.jsx  # Accessible Case Study dialog
 │   │   │   └── Portfolio2D.css       # 2D portfolio and preview styles
 │   │   └── 3d/                  # 3D scene components
 │   │       ├── ThreeDScene.jsx   # 3D scene assembly
@@ -100,7 +105,7 @@ my-portfolio/
 │   │       └── useKeyboardControls.jsx # Keyboard input hook
 │   ├── data/
 │   │   ├── portfolioData.js      # Resume adapter, archive projects, technical experience, and media previews
-│   │   └── portfolio/            # Portfolio-owned profile, experience, Case Study and archive data
+│   │   ├── portfolio/            # Portfolio-owned profile, experience, Case Study and archive data
 │   │   └── public_resume_data.json # Public-safe portfolio resume data
 │   └── assets/                   # Static resources
 ├── public/

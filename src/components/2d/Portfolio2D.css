@@ -39,6 +39,15 @@
   font-family: 'Courier New', monospace;
 }
 
+.home-section,
+.about-section,
+.experience-section,
+.case-studies-section,
+.projects-section,
+.contact-section {
+  scroll-margin-top: 96px;
+}
+
 
 /* ========================================
    导航头部样式 (Header Navigation)
@@ -378,17 +387,38 @@
   background: linear-gradient(180deg, #fffdf5 0%, #f8f0e0 100%);
   color: #4f4337;
   box-shadow: 0 16px 40px rgba(32, 24, 16, 0.35);
+  outline: none;
 }
 
 .case-study-close {
   position: absolute;
   top: 0.75rem;
   right: 0.9rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 0;
+  border-radius: 50%;
   background: none;
   color: #6b4423;
   cursor: pointer;
   font-size: 1.8rem;
+  line-height: 1;
+}
+
+.case-study-close:hover {
+  background: rgba(107, 68, 35, 0.1);
+}
+
+.case-study-close:focus-visible,
+.case-study-button:focus-visible,
+.hero-cta:focus-visible,
+.scroll-indicator:focus-visible,
+.view-toggle-btn:focus-visible {
+  outline: 3px solid #3078a0;
+  outline-offset: 3px;
 }
 
 .case-study-details h2 {
@@ -422,6 +452,54 @@
 .case-study-evidence a {
   color: #3078a0;
   font-weight: 700;
+}
+
+.case-study-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.case-study-media-item {
+  margin: 0;
+}
+
+.case-study-media-item img,
+.case-study-media-item video {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border: 2px solid #d0b890;
+  border-radius: 8px;
+}
+
+.case-study-media-item figcaption {
+  margin-top: 0.4rem;
+  color: #706050;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.case-study-links {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.case-study-links a,
+.case-study-related-link {
+  color: #3078a0;
+  font-weight: 700;
+}
+
+.case-study-related-link {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #3078a0;
+  border-radius: 5px;
+  background: #eef8fc;
+  cursor: pointer;
+  font: inherit;
 }
 
 /* 项目区域整体样式 - 淡黄色渐变背景 */
@@ -516,6 +594,8 @@
   border-radius: 10px;
   background: linear-gradient(180deg, #fffdf5 0%, #f8f0e0 100%);
   filter: drop-shadow(0 14px 28px rgba(32, 24, 16, 0.28));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
 }
 
 .project-floating-preview .project-preview-frame {
@@ -702,7 +782,7 @@
   color: white;
   padding: 0.3rem 0.6rem;
   border-radius: 4px;
-  font-size: 0.55rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -790,11 +870,47 @@
 }
 
 .hero-supporting {
-  margin: 0 0 3rem;
+  margin: 0 0 1.75rem;
   color: #706050;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 1px;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-cta {
+  min-width: 11rem;
+  padding: 0.75rem 1.1rem;
+  border: 2px solid #6b4423;
+  border-radius: 6px;
+  color: #fffdf5;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(80, 60, 30, 0.25);
+}
+
+.hero-cta-primary {
+  background: #6b4423;
+}
+
+.hero-cta-secondary {
+  background: #3078a0;
+  border-color: #205b7d;
 }
 
 /* 滚动指示器容器 */
@@ -807,7 +923,13 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5c4f42;
   cursor: pointer;
+  font: inherit;
   transition: all 0.3s ease;
   /* 移动端点击优化 */
   -webkit-tap-highlight-color: transparent;
@@ -825,7 +947,7 @@
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  opacity: 0.8;
+  opacity: 1;
 }
 
 /* 箭头容器 */
@@ -841,7 +963,7 @@
 .arrow-line {
   width: 2px;
   height: 30px;
-  background: rgba(255, 255, 255, 0.6);
+  background: #6b4423;
 }
 
 /* 箭头尖端 */
@@ -850,7 +972,7 @@
   height: 0;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 8px solid rgba(255, 255, 255, 0.8);
+  border-top: 8px solid #6b4423;
 }
 
 /* 漂浮动画 - 用于箭头 */
@@ -911,8 +1033,8 @@
 
 .about-opportunity {
   margin-top: 1rem;
-  color: #8b4513 !important;
-  font-weight: 700 !important;
+  color: #8b4513;
+  font-weight: 700;
 }
 
 .about-grid {
@@ -944,8 +1066,8 @@
 .capability-group p,
 .education-item p {
   margin: 0;
-  font-size: 0.9rem !important;
-  line-height: 1.6 !important;
+  font-size: 0.95rem;
+  line-height: 1.7;
 }
 
 
@@ -1117,7 +1239,8 @@
 /* --- 平板/大屏手机 (最大宽度 768px) --- */
 @media (max-width: 768px) {
   .case-studies-grid,
-  .case-study-detail-grid {
+  .case-study-detail-grid,
+  .about-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1266,16 +1389,35 @@
     bottom: 100px;
   }
 
+  .view-toggle-btn {
+    left: 50%;
+    bottom: 12px;
+    max-width: calc(100% - 1.5rem);
+    padding: 0.55rem 0.8rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  .view-toggle-btn:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  .view-toggle-btn:active {
+    transform: translateX(-50%);
+  }
+
   .header-container {
-    flex-direction: row;
-    /* 标题和导航左右排列*/
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
     padding: 0.5rem 1rem;
   }
 
   .header-title {
     font-size: 1rem;
-    margin-bottom: 0.5rem;
+    text-align: center;
+    margin-bottom: 0;
   }
 
   /* 导航按钮容器 - 核心修改 */
@@ -1288,11 +1430,9 @@
     overflow-y: hidden;
     /* 隐藏纵向滚动 */
     width: 100%;
-    /* 使用 100% 而非 100vw，避免计算问题 */
-    margin-left: -1rem;
-    /* 抵消父元素的 padding，使滑动能贴边 */
-    padding: 0.2rem 1rem;
-    /* 重新补回内部边距，确保按钮不贴死左边 */
+    max-width: 100%;
+    margin-left: 0;
+    padding: 0.2rem 0;
     gap: 0.8rem;
     /* 按钮间的间距 */
 
@@ -1404,8 +1544,8 @@
 
   /* 标签字号最小化 */
   .tag {
-    font-size: 0.5rem;
-    padding: 0.25rem 0.45rem;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.5rem;
   }
 
   .card-link {
@@ -1492,5 +1632,20 @@
   .card-link {
     font-size: 0.78rem;
     padding: 0.7rem 1.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

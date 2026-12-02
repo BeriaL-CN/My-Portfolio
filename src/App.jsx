@@ -16,7 +16,6 @@ function App() {
   const [selectedExperience, setSelectedExperience] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [joystickInput, setJoystickInput] = useState({ x: 0, y: 0 });
-  // CI updates the bundled JSON before build, so runtime stays static and reliable.
   const portfolioViewData = fallbackPortfolioViewData;
   
   // 检测是否为移动端设备
@@ -59,33 +58,13 @@ function App() {
     setSelectedExperience(experiencePanel);
   }, []);
 
-  const uiStyle = { 
-    position: 'fixed', 
-    bottom: 20, 
-    left: 20, 
-    zIndex: 999, 
-    padding: '12px 24px', 
-    background: 'linear-gradient(180deg, #f8f0e0 0%, #e8e0d0 100%)',
-    border: '3px solid #b0a080',
-    borderRadius: '25px',
-    cursor: 'pointer',
-    color: '#605030', 
-    fontWeight: '700',
-    fontSize: '14px',
-    textTransform: 'uppercase',
-    letterSpacing: '1px',
-    boxShadow: '0 4px 12px rgba(80, 60, 30, 0.2)',
-    transition: 'all 0.2s ease',
-    fontFamily: "'Courier New', monospace"
-  };
-
-
   return (
-    <div style={{ width: '100vw', height: '100vh', position: 'relative' }}>
+    <div className={`app-shell app-shell-${viewMode.toLowerCase()}`}>
       
       {/* 视图模式切换按钮 */}
       <button 
-        style={uiStyle}
+        type="button"
+        className="view-toggle-btn"
         onClick={(e) => {
           // Leaving 3D through the button should behave the same as walking out of the scene.
           if (viewMode === '3D') {
@@ -93,20 +72,7 @@ function App() {
           } else {
             setViewMode('3D');
           }
-          // 防止按钮保持选中状态
           e.target.blur();
-        }}
-        onMouseEnter={(e) => {
-          e.target.style.background = 'linear-gradient(180deg, #fffaf0 0%, #f8f0e0 100%)';
-          e.target.style.borderColor = '#c8b090';
-          e.target.style.transform = 'translateY(-2px)';
-          e.target.style.boxShadow = '0 6px 16px rgba(80, 60, 30, 0.3)';
-        }}
-        onMouseLeave={(e) => {
-          e.target.style.background = 'linear-gradient(180deg, #f8f0e0 0%, #e8e0d0 100%)';
-          e.target.style.borderColor = '#b0a080';
-          e.target.style.transform = 'translateY(0)';
-          e.target.style.boxShadow = '0 4px 12px rgba(80, 60, 30, 0.2)';
         }}
       >
         switch to the {viewMode === '3D' ? '2D' : '3D'} view
@@ -142,7 +108,6 @@ function App() {
       ) : (
         // 2D Portfolio 视图
         <Portfolio2D
-          portfolioData={portfolioViewData.portfolioData}
           earlierProjects={portfolioViewData.earlierProjects}
           caseStudies={portfolioViewData.caseStudies}
           portfolioMeta={portfolioViewData.portfolioMeta}

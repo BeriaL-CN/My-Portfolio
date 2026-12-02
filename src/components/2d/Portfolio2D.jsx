@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 // Project, about, and profile copy are normalized in one shared data adapter.
 import ProjectCard from './ProjectCard';
 import PortfolioHeader from './PortfolioHeader';
@@ -14,6 +14,7 @@ const sectionIds = ['home', 'about', 'experience', 'case-studies', 'projects', '
 const Portfolio2D = ({ earlierProjects, caseStudies, portfolioMeta, contactData, experienceData, capabilities, education }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
+  const [caseStudyTrigger, setCaseStudyTrigger] = useState(null);
 
   useEffect(() => {
     const sectionEntries = sectionIds
@@ -67,6 +68,23 @@ const Portfolio2D = ({ earlierProjects, caseStudies, portfolioMeta, contactData,
     setActiveSection(section);
   };
 
+  const handleOpenCaseStudy = useCallback((caseStudy, triggerElement) => {
+    setCaseStudyTrigger(triggerElement);
+    setSelectedCaseStudy(caseStudy);
+  }, []);
+
+  const handleCloseCaseStudy = useCallback(() => {
+    setSelectedCaseStudy(null);
+    setCaseStudyTrigger(null);
+  }, []);
+
+  const handleJumpToExperience = useCallback((experienceId) => {
+    handleCloseCaseStudy();
+    window.requestAnimationFrame(() => {
+      document.getElementById(experienceId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [handleCloseCaseStudy]);
+
   return (
     <div className="portfolio-2d">
       <PortfolioHeader 
@@ -115,7 +133,7 @@ const Portfolio2D = ({ earlierProjects, caseStudies, portfolioMeta, contactData,
           </div>
           <div className="case-studies-grid">
             {caseStudies.filter((caseStudy) => caseStudy.featured).sort((left, right) => left.priority - right.priority).map((caseStudy) => (
-              <CaseStudyCard key={caseStudy.id} caseStudy={caseStudy} onOpen={setSelectedCaseStudy} />
+              <CaseStudyCard key={caseStudy.id} caseStudy={caseStudy} onOpen={handleOpenCaseStudy} />
             ))}
           </div>
         </section>
@@ -135,7 +153,12 @@ const Portfolio2D = ({ earlierProjects, caseStudies, portfolioMeta, contactData,
          <ContactSection contactData={contactData} />
          </main>
 
-         <CaseStudyDetails caseStudy={selectedCaseStudy} onClose={() => setSelectedCaseStudy(null)} />
+         <CaseStudyDetails
+           caseStudy={selectedCaseStudy}
+           triggerElement={caseStudyTrigger}
+           onClose={handleCloseCaseStudy}
+           onJumpToExperience={handleJumpToExperience}
+         />
 
      </div>
   );

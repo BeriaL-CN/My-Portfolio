@@ -1,6 +1,6 @@
 # My Portfolio - Project Handoff
 
-## CURRENT STATE — 2026-09-12
+## CURRENT STATE — 2026-11-30
 
 ### Current objective
 
@@ -9,19 +9,20 @@
 ### Current state
 
 - 生产站仍为 GitHub Pages：`https://berial-cn.github.io/My-Portfolio/`；公开 resume 数据只使用 `src/data/public_resume_data.json`。
-- 2026-09-12 已从 private Digital Resume 手动生成并脱敏 public resume data；该内容在当前工作树中仍有相关应用代码变更和未跟踪 `src/data/portfolio/` 目录，尚未提交或发布。
+- Phase 0–2 baseline 已在本地 `main` 建立为 `a21844c`（`feat: establish Phase 0-2 vNext positioning and case study baseline`），未 push。
+- W1–W5 2D 修复已在该 baseline 之上完成，改动仍保留在工作树供审阅，尚未提交、部署或发布。
 - 已部署的 Search Console verification file、sitemap 和 robots 仍存在；sitemap 技术可访问性已验证，但 property / processing 状态仍需确认，不能写成已完成索引。
-- 既有 2D/3D portfolio、career timeline、Career terminal、media previews 和 GitHub Pages 路径逻辑属于已实现范围；桌面/移动视觉 QA、3D 边界和外部媒体仍是待验证项。
+- 既有 2D/3D portfolio、career timeline、Career terminal、media previews 和 GitHub Pages 路径逻辑属于已实现范围；本轮已完成 2D 桌面/移动 QA，3D 场景逻辑未改动。
 
 ### Constraints and ownership
 
 - My Portfolio 是独立 public asset；Digital Resume 是 private source，二者只通过人工复制和脱敏建立关系。
-- 当前未提交的 `src/App.jsx`、`src/components/2d/HomeSection.jsx`、`src/components/2d/Portfolio2D.jsx`、`src/data/portfolioData.js` 和 `src/data/portfolio/` 必须视为用户工作，不覆盖、不清理、不自动提交。
+- 当前未提交的 W1–W5 改动必须视为用户工作，不覆盖、不清理、不自动提交；下一次提交须由用户审阅后决定。
 - 未经验收不得部署；不要把代码实现、build 成功或 sitemap 200 当作 recruiter conversion、Search Console indexing 或实际求职结果。
 
 ### Next meaningful action
 
-先审阅当前未提交 portfolio data / component changes，再运行 `npm run lint` 与 `npm run build`；如结果可接受，再单独决定是否部署并做浏览器级 2D/3D QA。
+先审阅当前工作树中的 W1–W5 改动，再决定是否建立第二步提交；之后才考虑部署审批和公开发布前隐私复核。
 
 ### Deferred repository review — 2026-10-15
 
@@ -29,10 +30,10 @@
 - Do not start unrelated implementation on top of unknown local changes until ownership and current state are reconciled.
 - GitHub synchronization remains intentionally deferred until that review; the detailed inventory is retained in the global synchronization audit.
 
-> Updated: 2026-09-13
+> Updated: 2026-11-30
 > Branch: `main`  
-> Baseline commit before this document: `b5efa9a` (`Add Pokeball favicon`)  
-> Worktree status before this document: clean
+> Phase 0–2 baseline commit: `a21844c` (`feat: establish Phase 0-2 vNext positioning and case study baseline`)
+> W1–W5 status: completed locally; changes remain uncommitted for user review.
 
 ## 1. Project Snapshot
 
@@ -45,9 +46,22 @@ The production site is published to GitHub Pages at:
 
 - <https://berial-cn.github.io/My-Portfolio/>
 
-## Current vNext state (2026-09-12)
+## Current vNext state (2026-11-30)
 
-`PORTFOLIO_VNEXT_PLAN.md` is the authoritative plan for the current vNext upgrade. Phase 0, Phase 1 and Phase 2 are complete; Phase 3–5 remain deferred.
+`PORTFOLIO_VNEXT_PLAN.md` is the authoritative plan for the current vNext upgrade. Phase 0–3 are complete; Phase 4–5 remain deferred.
+
+## 2D W1–W5 completion record (2026-11-30)
+
+- W1 aligned the five recruiter-facing experience tag sets, marked United Fortune Financial as ended in November 2026, reused `projectArchive.js` as the Earlier Projects source, and unified all The Centenarian links to `ArkansasLover/the-centenarian`.
+- W2 added Hero Case Studies/Contact CTAs, a semantic high-contrast scroll button, section scroll margins, a non-heading site title, and a non-overlapping mobile header. Contact still directly displays `silver.h.jack@gmail.com`.
+- W3 retained the site-wide `'Courier New', monospace` choice, improved type scale/line height/contrast, stacked About content on mobile, removed Vite template CSS, and kept the 2D root free of horizontal overflow. The public resume JSON remains unchanged and fully retained.
+- W4 added dialog Escape handling, body scroll lock, focus transfer/return, conditional non-sensitive media/links, related-experience jumps, shared project preview rendering, and viewport-aware desktop preview positioning.
+- W5 updated static JSON-LD/noscript case-study summaries, sitemap metadata, README, this handoff and the vNext plan.
+- Verification: `npm run lint` passed; `npm run build` passed with the existing Three.js chunk-size warning; browser QA covered 1440×900, 1280×720, 390×844 and 375×667 for 2D navigation, typography, modal interaction, previews, contact display and 2D/3D switching.
+
+Confirmed retained items: full-site monospace typography, all fields in `src/data/public_resume_data.json` with no runtime bundle projection, and direct contact email display.
+
+Follow-ups: add further sanitized Case Study media when verified; address 3D lazy loading and remaining 3D defects in a later phase; complete privacy review and deployment approval before public release.
 
 - Production implementation remains the existing React/Vite 2D + React Three Fiber 3D experience.
 - Public identity is now portfolio-controlled as **IT Support & Technical Specialist**, supported by Web Systems, Cloud, Networking and Development.
@@ -194,7 +208,7 @@ npm run deploy
 - 3D project details render the same images/videos as the 2D cards.
 - Walking outside the Pokemon Center model footprint returns to 2D.
 - Mobile 3D navigation still uses the existing virtual joystick.
-- Pokeball favicon was added in commit `b5efa9a`.
+- The Phase 0–2 baseline was established in local commit `a21844c`; W1–W5 remains uncommitted for review.
 
 ### Documentation and code quality
 
@@ -305,20 +319,20 @@ npm run deploy
 
 Recent relevant commits:
 
-- `b5efa9a` - Add Pokeball favicon
+- `a21844c` - feat: establish Phase 0-2 vNext positioning and case study baseline
 - `0df5536` - Restore gh-pages deployment with resume sync
 - `5487b68` - Add resume-driven portfolio previews and deployment sync
 
-The worktree was clean before this handoff document was added. This document itself is the only new change introduced by the handoff task.
+The W1–W5 changes remain in the working tree and have not been committed, pushed or deployed.
 
 ---
 
 # My Portfolio - 项目交接文档（中文）
 
-> 更新日期：2026-09-12  
+> 更新日期：2026-11-30
 > 分支：`main`  
-> 本文档创建前基线提交：`b5efa9a`（`Add Pokeball favicon`）  
-> 本文档创建前工作区状态：clean
+> Phase 0–2 baseline：`a21844c`（`feat: establish Phase 0-2 vNext positioning and case study baseline`）
+> W1–W5：已完成本地修复，改动保留在工作树供审阅，未提交、未 push、未部署。
 
 ## 1. 项目概览
 
@@ -459,7 +473,7 @@ npm run deploy
 - 3D 项目详情面板复用和 2D 相同的图片/视频数据。
 - 玩家走出 Pokemon Center 模型 footprint 后自动回到 2D。
 - 移动端 3D 导航继续使用已有 virtual joystick。
-- 标签页图标已换成精灵球 favicon，提交为 `b5efa9a`。
+- Phase 0–2 baseline 已建立为 `a21844c`；本轮 W1–W5 改动尚未提交。
 
 ### 文档和代码质量
 
@@ -556,8 +570,8 @@ npm run deploy
 
 近期相关提交：
 
-- `b5efa9a` - Add Pokeball favicon
+- `a21844c` - feat: establish Phase 0-2 vNext positioning and case study baseline
 - `0df5536` - Restore gh-pages deployment with resume sync
 - `5487b68` - Add resume-driven portfolio previews and deployment sync
 
-本文档创建前工作区是 clean。本文档最初是 handoff 任务引入的新文件，随后已追加隐私数据源决策和中文版本。
+W1–W5 改动仍保留在工作树，尚未提交、push 或部署；本文档同步记录了本轮范围、验证结果和后续待办。

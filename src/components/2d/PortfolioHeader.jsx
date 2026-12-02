@@ -23,7 +23,7 @@ const PortfolioHeader = ({ portfolioMeta, activeSection, onNavigate }) => {
   return (
     <header className="portfolio-header">
       <div className="header-container">
-        <h1 className="header-title">{portfolioMeta.title}</h1>
+        <div className="header-title">{portfolioMeta.title}</div>
         <nav className="header-nav">
           <button 
             className={`nav-btn ${activeSection === 'home' ? 'active' : ''}`}

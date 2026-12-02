@@ -6,19 +6,22 @@ const ProjectCard = ({ project }) => {
   const previewVideos = project.preview?.videos || [];
   const primaryPreview = previewImages[0];
   const primaryVideo = previewVideos[0];
+  const mediaItems = [...previewImages, ...previewVideos];
   const hasPreview = Boolean(primaryPreview || primaryVideo);
   const [floatingPreview, setFloatingPreview] = useState(null);
 
   const openFloatingPreview = (event) => {
     if (!hasPreview || floatingPreview) return;
-    // Lock the floating panel to its first hover position so users can move into it and click media.
-    const previewWidth = Math.min(440, window.innerWidth - 32);
-    const left = Math.min(
-      event.clientX + 5,
-      window.innerWidth - previewWidth - 16
-    );
 
-    setFloatingPreview({ left, top: 120 });
+    const previewWidth = Math.min(440, window.innerWidth - 32);
+    const left = Math.min(event.clientX + 5, window.innerWidth - previewWidth - 16);
+    const rows = Math.ceil(mediaItems.length / 2);
+    const estimatedHeight = Math.min(560, 260 + rows * 90);
+    const maxTop = Math.max(16, window.innerHeight - estimatedHeight - 16);
+    const top = Math.min(Math.max(16, event.clientY - 80), maxTop);
+
+    // Keep the panel inside short viewports such as 1280x720 while preserving a cursor-adjacent start.
+    setFloatingPreview({ left, top });
   };
 
   const closeFloatingPreview = (event) => {
@@ -27,11 +30,9 @@ const ProjectCard = ({ project }) => {
     setFloatingPreview(null);
   };
 
-  // Shared by the mobile inline preview and the desktop floating panel.
   const renderPrimaryPreview = () => (
     <div className="project-preview-frame">
       {primaryPreview ? (
-        // Images open directly so mobile users can inspect the original screenshots.
         <a
           href={primaryPreview.src}
           className="project-preview-image-link"
@@ -47,7 +48,6 @@ const ProjectCard = ({ project }) => {
           />
         </a>
       ) : primaryVideo.kind === 'youtube' ? (
-        // YouTube short links are opened externally; the thumbnail keeps the card visual.
         <a
           href={primaryVideo.src}
           className="project-preview-youtube"
@@ -64,14 +64,37 @@ const ProjectCard = ({ project }) => {
           <span className="project-preview-youtube-play" aria-hidden="true">Play</span>
         </a>
       ) : (
-        <video
-          src={primaryVideo.src}
-          className="project-preview-video"
-          controls
-          muted
-          preload="metadata"
-        />
+        <video src={primaryVideo.src} className="project-preview-video" controls muted preload="metadata" />
       )}
+    </div>
+  );
+
+  const renderPreviewThumbs = (className = '') => (
+    <div className={`project-preview-thumbs ${className}`.trim()}>
+      {previewImages.slice(0, 4).map((image) => (
+        <a
+          key={image.src}
+          className="project-preview-thumb"
+          href={image.src}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img src={image.src} alt={image.alt} loading="lazy" />
+          <span>{image.caption}</span>
+        </a>
+      ))}
+      {previewVideos.slice(0, 4).map((video, index) => (
+        <a
+          key={video.src}
+          className="project-preview-thumb project-preview-video-link"
+          href={video.src}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="project-preview-play" aria-hidden="true">Play</span>
+          <span>{video.caption || `Demo ${index + 1}`}</span>
+        </a>
+      ))}
     </div>
   );
 
@@ -85,70 +108,17 @@ const ProjectCard = ({ project }) => {
         <div className="project-preview" aria-label={`${project.title} preview`}>
           {renderPrimaryPreview()}
           {/* Inline thumbnails are mainly for mobile, where hover/floating panels are unavailable. */}
-          <div className="project-preview-thumbs">
-            {previewImages.slice(0, 4).map((image) => (
-              <a
-                key={image.src}
-                className="project-preview-thumb"
-                href={image.src}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={image.src} alt={image.alt} loading="lazy" />
-                <span>{image.caption}</span>
-              </a>
-            ))}
-            {previewVideos.slice(0, 4).map((video, index) => (
-              <a
-                key={video.src}
-                className="project-preview-thumb project-preview-video-link"
-                href={video.src}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="project-preview-play" aria-hidden="true">Play</span>
-                <span>{video.caption || `Demo ${index + 1}`}</span>
-              </a>
-            ))}
-          </div>
+          {renderPreviewThumbs()}
         </div>
       )}
       {floatingPreview && (
         <div
           className="project-floating-preview"
-          style={{
-            left: floatingPreview.left,
-            top: floatingPreview.top,
-          }}
+          style={{ left: floatingPreview.left, top: floatingPreview.top }}
         >
           {renderPrimaryPreview()}
           {/* Floating actions duplicate the media list so desktop users can open demos without leaving hover. */}
-          <div className="project-preview-thumbs floating-preview-actions">
-            {previewImages.slice(0, 4).map((image) => (
-              <a
-                key={image.src}
-                className="project-preview-thumb"
-                href={image.src}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={image.src} alt={image.alt} loading="lazy" />
-                <span>{image.caption}</span>
-              </a>
-            ))}
-            {previewVideos.slice(0, 4).map((video, index) => (
-              <a
-                key={video.src}
-                className="project-preview-thumb project-preview-video-link"
-                href={video.src}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="project-preview-play" aria-hidden="true">Play</span>
-                <span>{video.caption || `Demo ${index + 1}`}</span>
-              </a>
-            ))}
-          </div>
+          {renderPreviewThumbs('floating-preview-actions')}
         </div>
       )}
       <div className="card-content">
@@ -165,8 +135,8 @@ const ProjectCard = ({ project }) => {
           ))}
         </div>
         {project.links.github && (
-          <a 
-            href={project.links.github} 
+          <a
+            href={project.links.github}
             className="card-link"
             target="_blank"
             rel="noopener noreferrer"
